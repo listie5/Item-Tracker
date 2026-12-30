@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import replace
+from pathlib import Path
 
 import httpx
 import pytest
@@ -187,6 +188,16 @@ def test_blocked_item_never_reaches_seller_lookup_or_alerts(tracker):
     assert run(blocked=("123",), now=15 * DAY, retention=360) == "success"
     assert len(services.alerts) == 1
     assert services.details_count == 1
+
+
+def test_example_watchlist_loads_with_live_settings_disabled():
+    example = Path(__file__).resolve().parents[1] / "config" / "products.example.yaml"
+    settings, products = load_config(example)
+    assert any(product.enabled for product in products)
+    assert settings.daily_api_budget is None
+    assert settings.listing_retention_hours is None
+    assert not settings.account_deletion_ready
+    assert not settings.blocked_listing_ids
 
 
 def test_config_rejects_unquoted_blocked_listing_number(tmp_path):

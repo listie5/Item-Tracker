@@ -1,0 +1,23 @@
+settings:
+  check_interval_minutes: 30
+  delivery_country: CZ
+  # Set a positive limit below your verified Browse quota before previewing.
+  daily_api_budget: null
+  marketplaces:
+    - EBAY_DE
+  minimum_price_drop_percent: 5
+  # Configure these only after testing the signed account-deletion webhook.
+  listing_retention_hours: null
+  account_deletion_ready: false
+  blocked_listing_ids: []
+
+products:
+  - id: fairy-tail-box-1
+    name: Fairy Tail Manga Box Set 1
+    isbn: "9781632368850"
+    keywords: Fairy Tail Manga Box Set 1
+    enabled: true
+    fixed_price_only: true
+    conditions:
+      - new
+      - used

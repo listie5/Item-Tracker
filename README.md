@@ -1,6 +1,7 @@
 # Availability Tracker
 
-The tracker reads [config/products.yaml](config/products.yaml) at startup.
+The tracker reads your local `config/products.yaml` at startup.
+The [example watchlist](config/products.example.yaml) shows the format.
 It searches eBay, compares matching listings with local SQLite state and
 sends new-listing, price-drop and still-available alerts to your private
 Telegram chat.
@@ -38,6 +39,10 @@ or zero alerts. A `partial` or `failed` summary warrants checking the
 warnings from that cycle.
 
 ### Update the live watchlist
+
+If upgrading a Git checkout that previously tracked `config/products.yaml`,
+back up that file outside the checkout **before pulling** the change that
+removes it from Git. Restore your copy if missing before restarting.
 
 Edit `/home/admin/item_tracker/config/products.yaml` on the VPS, then apply
 the change and check the new run.
@@ -87,6 +92,28 @@ job's logs. The tests need no eBay or Telegram secrets. The workflow never
 starts the live tracker or deploys to the VPS.
 
 ### Second checkpoint — live Browse preview
+
+For a fresh installation, create your local watchlist from the repository
+root. Skip this step if you already have one. Offline tests need no local
+watchlist. Git ignores the local copy, so back it up separately.
+
+PowerShell:
+
+```powershell
+if (-not (Test-Path config/products.yaml)) {
+    Copy-Item config/products.example.yaml config/products.yaml
+}
+```
+
+Linux:
+
+```bash
+cp -n config/products.example.yaml config/products.yaml
+```
+
+Edit `config/products.yaml` on each machine that runs the tracker.
+The example starts with one product on eBay Germany. Leave the webhook
+and retention settings unchanged for preview. Set the budget before running it.
 
 Use the existing local `.env` and the Stage 1 integration checks below if you
 still need to verify either service. Run `probe.py ebay-quota` with the project
@@ -235,7 +262,7 @@ in the alert link and omit the query string.
 ```yaml
 settings:
   blocked_listing_ids:
-    - "115526966436"
+    - "123456789012"
 ```
 
 Keep the other settings in place. The block applies across all tracked
@@ -249,7 +276,8 @@ Telegram messages and existing alert history alone.
   ISBN-13 or an 8-, 12-, 13- or 14-digit GTIN.
 - Each enabled product sends one request per configured marketplace for each
   configured search method, with up to 20 results per request and no additional
-  pages. The current watchlist uses four products, three marketplaces
+  pages. The example makes two searches per check. The deployed watchlist
+  uses four products, three marketplaces
   and two methods, or 24 searches per check. At 48 checks per day that
   would be 1,152 searches before seller lookups and retries. The tracker
   waits 30 minutes after each completed check.
