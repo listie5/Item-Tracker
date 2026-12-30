@@ -6,7 +6,7 @@ drops by a percentage you choose.
 
 I built it because *Fairy Tail* manga box sets were hard to find, and I didn't want to check eBay every day.
 
-![Telegram alert for Fairy Tail Manga Box Set 3 on eBay Germany, priced at 105.73 USD with estimated shipping of 21.60 USD to Czechia](docs/images/telegram-alert.png)
+![Telegram alert](docs/images/telegram-alert.png)
 
 ## Features
 
@@ -69,8 +69,6 @@ duplicate listings after a restart and expired access tokens.
 
 ## Limitations
 
-- Each search checks the first 20 results at most. A missing listing
-  doesn't tell you whether it sold.
 - Keyword matches can include other editions. The country filter doesn't
   guarantee delivery or a final shipping price for your address.
 - A crash after Telegram accepts a message but before SQLite records it
@@ -83,6 +81,18 @@ duplicate listings after a restart and expired access tokens.
 
 I used OpenAI Codex to explain unfamiliar concepts and help me find and
 interpret API documentation. I also used it to assist me with code writing, refactoring, debugging and md documents formatting.
+
+## Results
+I was able to get sets 1, 2, 3 and 5 for now thanks to this, and it is still looking for sets 4 and 6!
+
+<img src="docs/images/IMG_4930.jpg" alt="frontimage" width="500">
+
+<img src="docs/images/IMG_4931.jpg" alt="backimage" width="500">
+
+
+
+
+
 
 ## License
 
