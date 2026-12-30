@@ -81,7 +81,7 @@ duplicate listings after a restart and expired access tokens.
 
 ## AI assistance
 
-I used OpenAI Codex to explain unfamiliar concepts and help me find and
+I used Codex to explain unfamiliar concepts and help me find and
 interpret API documentation. I also used it to assist me with code writing, refactoring, debugging and md documents formatting.
 
 ## License
