@@ -74,6 +74,18 @@ the failing test names and assertion messages. The tests use their own
 watchlist and credentials. If you need to recreate the virtual environment,
 follow the Stage 1 setup below.
 
+### Continuous integration
+
+Every push triggers the [Offline tests workflow](.github/workflows/tests.yml).
+GitHub Actions runs the full suite in two separate Ubuntu 24.04 jobs, one
+with Python 3.12 and one with Python 3.13. Each job installs the dependencies
+from `requirements.txt` and runs `python -m pytest -q`. Both jobs finish even
+if one version fails its tests.
+
+Open **Actions → Offline tests** on GitHub and select a run to see each
+job's logs. The tests need no eBay or Telegram secrets. The workflow never
+starts the live tracker or deploys to the VPS.
+
 ### Second checkpoint — live Browse preview
 
 Use the existing local `.env` and the Stage 1 integration checks below if you
